@@ -29,14 +29,16 @@ Each system has a `// ───── Name ─────` banner, so search fo
 | `MAX_FLIES`, `LIVE_ROWS`, `writeAtlas`, `bakedRow` | 1,000 flies: bone atlas (live rows for the nearest 96) |
 | `LOD_CAP`, the speck block in `buildFromBin` | LOD budgets per tier; LOD3 is a 200-triangle fly |
 | `stepBoids`, `buildSlots`, `updatePerching` | boids (16-neighbour cap), perch slots, landing and take-off |
-| `SHOTS`, `director` | follow-the-flock shot director |
-| `flyEyeCamera` | fly's-eye view |
+| `SHOTS`, `director` | follow-the-flock shot director (cuts on a new subject, 0.6–1.2 s blends otherwise) |
+| `applyCamera`, `startBlend`, `hardCut` | camera blend/cut layer and the ground rule every mode passes through |
+| `trackingShot`, `panTiltShot`, `flyEyeCamera` | Tracking, Pan & tilt and Mounted (fly's-eye) camera modes |
+| `simulate`, `SIM_H` | fixed-step simulation (1/60 s, max 4 steps a frame) with interpolated drawing |
 | `setSpecimen` | dark Specimen view (camera layer 2) |
 | `TIERS`, `governor` | quality tiers 0–3 and the FPS governor |
 | `SIGNATURE`, `placePhotograph` | the three photo framings |
 
 From the browser console, `window.__dbg` exposes the controls: `setCount(n)`, `applyPreset('bliss')`,
-`applyTier(0..3)`, `setView('photo'|'orbit'|'follow'|'pov')`, `setSpecimen(true)`, `setPond(true)`, and more.
+`applyTier(0..3)`, `setView('auto'|'tracking'|'mounted'|'pantilt'|'orbit'|'photo')` (keys 1–6), `camCheck()`, `setSpecimen(true)`, `setPond(true)`, and more.
 
 ## Tools (optional)
 
